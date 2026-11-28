@@ -326,7 +326,6 @@ const QuotedStatusBody: React.FC<{
         <div className={classes.media}>
           <StatusImage
             statusId={linkStatus ? status.id : undefined}
-            className={classes.image}
             style={imageStyle}
             attachment={mainAttachment}
             sensitive={sensitive}
@@ -354,7 +353,6 @@ const QuotedStatusBody: React.FC<{
             <StatusImage
               showAlt
               statusId={linkStatus ? status.id : undefined}
-              className={classes.image}
               style={imageStyle}
               attachment={attachment}
               sensitive={sensitive}
