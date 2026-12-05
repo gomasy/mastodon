@@ -56,17 +56,20 @@ export const StatusAttachments: React.FC<{
   }
 
   if (attachment) {
+    // Extra div wrapper for issue in Chromium browsers where flexbox overrides the aspect ratio.
     return (
-      <MediaAttachments
-        statusId={statusId}
-        accountId={status.account.id}
-        statusHidden={status.hidden && !!status.spoiler_text}
-        sensitive={status.sensitive}
-        language={status.translation?.language ?? status.language}
-        attachment={attachment}
-        restAttachments={status.media_attachments.slice(1)}
-        defaultPosterUrl={status.account.avatar_static}
-      />
+      <div>
+        <MediaAttachments
+          statusId={statusId}
+          accountId={status.account.id}
+          statusHidden={status.hidden && !!status.spoiler_text}
+          sensitive={status.sensitive}
+          language={status.translation?.language ?? status.language}
+          attachment={attachment}
+          restAttachments={status.media_attachments.slice(1)}
+          defaultPosterUrl={status.account.avatar_static}
+        />
+      </div>
     );
   }
 
@@ -293,7 +296,7 @@ const MediaAttachments: React.FC<{
   if (isMediaAttachmentOfType(attachment, 'video')) {
     const original = attachment.meta?.original;
     return (
-      <MediaAttachmentWrapper {...wrapperProps} type='video'>
+      <MediaAttachmentWrapper {...wrapperProps} type='video' aspectRatioForce>
         <Video
           src={attachment.url}
           alt={description}
@@ -400,7 +403,8 @@ const MediaAttachmentWrapper: React.FC<MediaAttachmentWrapperProps> = ({
         >
           {children}
         </Suspense>
-        {visible && (
+
+        {visible && !statusHidden && (
           <IconButton
             icon={EyeSlashIcon}
             className={classes.gallerySpoilerButton}

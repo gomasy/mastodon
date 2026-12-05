@@ -213,7 +213,6 @@ lt:
         disable_2fa_user: Išjungti 2FA
         disable_custom_emoji: Išjungti pasirinktinį jaustuką
         disable_relay: Išjungti perdavimą
-        disable_sign_in_token_auth_user: Išjungti el. pašto prieigos rakto tapatybės nustatymą naudotojui
         disable_user: Išjungti naudotoją
         enable_custom_emoji: Įjungti pasirinktinį jaustuką
         enable_relay: Įjungti perdavimą
@@ -954,8 +953,6 @@ lt:
       your_appeal_approved: Tavo apeliacija buvo patvirtinta
       your_appeal_pending: Pateikei apeliaciją
       your_appeal_rejected: Tavo apeliacija buvo atmesta
-  edit_profile:
-    other: Kita
   email_subscription_mailer:
     confirmation:
       action: Patvirtinkite el. pašto adresą
