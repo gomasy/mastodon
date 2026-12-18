@@ -278,7 +278,7 @@
   &,
   a,
   strong {
-    color: var(--color-text-tertiary);
+    color: var(--color-text-tertiary) !important;
   }
 }
 
@@ -304,7 +304,7 @@
   &,
   a,
   strong {
-    color: var(--color-text-warning);
+    color: var(--color-text-warning) !important;
   }
 }
 
