@@ -1,4 +1,5 @@
 @use 'utils';
+@use 'sass:color';
 
 @mixin palette {
   --color-black: #000;
@@ -82,6 +83,11 @@
     var(--color-black) 30%
   );
   --color-bg-highlight: #{utils.css-alpha(var(--color-text-primary), 5%)};
+  --color-bg-highlight-solid: color-mix(
+    in srgb,
+    var(--color-bg-primary),
+    var(--color-text-primary) 5%
+  );
   --color-bg-desktop: var(--color-bg-blend);
 
   // Utility
@@ -240,6 +246,15 @@
 
   --outline-focus-default: 2px solid var(--color-text-brand);
   --avatar-border-radius: 8px;
+
+  /* FALLBACK COLORS FOR LEGACY BROWSERS (UNTHEMED) */
+  @supports not (color: rgb(from black r g b / 10%)) {
+    --color-bg-highlight: #{color.change(#f1f1f1, $alpha: 5%)};
+    --color-bg-highlight-solid: #{color.mix(#f1f1f1, #191919, $weight: 5%)};
+    --color-border-primary: #{color.change(#dadada, $alpha: 18%)};
+    --color-border-column: #{color.change(#dadada, $alpha: 8%)};
+    --color-border-input: #{color.change(#f1f1f1, $alpha: 70%)};
+  }
 }
 
 @mixin contrast-overrides {
