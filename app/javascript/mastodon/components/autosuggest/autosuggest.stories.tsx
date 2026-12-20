@@ -82,7 +82,6 @@ const meta = {
         '1': accountFactoryImmutable(),
       },
     },
-    redesign: true,
   },
 } satisfies Meta;
 
