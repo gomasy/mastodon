@@ -6,14 +6,17 @@
 // the default theme, Vite would deduplicate both entries in the manifest.
 [data-color-scheme='dark'],
 html:not([data-color-scheme]) {
-  &[data-user-theme='black'] {
+  // The descendant selectors cover elements that force the dark scheme
+  // (e.g. media modals), which would otherwise get the default dark tokens.
+  &[data-user-theme='black'],
+  [data-user-theme='black'] & {
     @include black.palette;
     @include black.tokens;
     @include utils.invert-on-dark;
+  }
 
-    &[data-contrast='high'],
-    [data-contrast='high'] & {
-      @include black.contrast-overrides;
-    }
+  &[data-user-theme='black'][data-contrast='high'],
+  [data-user-theme='black'][data-contrast='high'] & {
+    @include black.contrast-overrides;
   }
 }

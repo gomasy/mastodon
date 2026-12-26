@@ -68,7 +68,7 @@ SimpleNavigation::Configuration.run do |navigation|
       s.item :action_logs, navigation_label('list', t('admin.action_logs.title')), admin_action_logs_path, if: -> { current_user.can?(:view_audit_log) }
     end
 
-    n.item :admin, navigation_label('manufacturing', t('admin.title')), nil, if: -> { current_user.can?(:view_dashboard, :manage_settings, :manage_rules, :manage_announcements, :manage_custom_emojis, :manage_cuistom_templates, :manage_webhooks, :manage_federation) && !self_destruct } do |s|
+    n.item :admin, navigation_label('manufacturing', t('admin.title')), nil, if: -> { current_user.can?(:view_dashboard, :manage_settings, :manage_rules, :manage_announcements, :manage_custom_emojis, :manage_custom_templates, :manage_webhooks, :manage_federation) && !self_destruct } do |s|
       s.item :dashboard, navigation_label('speed', t('admin.dashboard.title')), admin_dashboard_path, if: -> { current_user.can?(:view_dashboard) }
       s.item :server_checks, navigation_label('ecg_heart', t('admin.server_checks.title')), admin_server_checks_path, if: -> { current_user.can?(:view_dashboard) }
       s.item :settings, navigation_label('tune', t('admin.settings.title')), admin_settings_path, if: -> { current_user.can?(:manage_settings) }, highlights_on: %r{/admin/settings}

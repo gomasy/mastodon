@@ -44,6 +44,7 @@
   );
   --color-text-on-brand-base: var(--color-white);
   --color-text-brand-on-inverted: var(--color-indigo-600);
+  --color-text-on-overlay: var(--color-white);
   --color-text-error: var(--color-red-500);
   --color-text-on-error-base: var(--color-white);
   --color-text-warning: var(--color-yellow-400);
@@ -98,7 +99,7 @@
   --color-bg-overlay-highlight: #{utils.css-alpha(var(--color-white), 5%)};
   --color-bg-media-base: var(--color-black);
   --color-bg-media: #{utils.css-alpha(var(--color-bg-media-base), 65%)};
-  --color-bg-overlay: var(--color-black);
+  --color-bg-overlay: #{utils.css-alpha(var(--color-black), 50%)};
   --color-bg-disabled: var(--color-grey-700);
 
   // Brand
@@ -249,6 +250,7 @@
 
   /* FALLBACK COLORS FOR LEGACY BROWSERS (UNTHEMED) */
   @supports not (color: rgb(from black r g b / 10%)) {
+    --color-bg-overlay: #{color.change(black, $alpha: 50%)};
     --color-bg-highlight: #{color.change(#f1f1f1, $alpha: 5%)};
     --color-bg-highlight-solid: #{color.mix(#f1f1f1, #191919, $weight: 5%)};
     --color-border-primary: #{color.change(#dadada, $alpha: 18%)};

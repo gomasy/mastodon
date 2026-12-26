@@ -32,7 +32,7 @@ class ManifestSerializer < ActiveModel::Serializer
       src = URI.join(root_url, src).to_s if src.present?
 
       {
-        src: src || full_asset_url("media/icons/android-chrome-#{size}x#{size}.png"),
+        src: src || frontend_asset_url("icons/android-chrome-#{size}x#{size}.png"),
         sizes: "#{size}x#{size}",
         type: 'image/png',
         purpose: 'any maskable',

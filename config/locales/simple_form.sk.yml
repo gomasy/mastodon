@@ -246,8 +246,8 @@ sk:
         otp_attempt: Dvoj-faktorový overovací kód
         password: Heslo
         phrase: Kľúčové slovo, alebo fráza
-        setting_advanced_layout: Zapni pokročilé užívateľské rozhranie
-        setting_aggregate_reblogs: Zoskupuj vyzdvihnutia v časovej osi
+        setting_advanced_layout: Zapnúť pokročilé používateľské rozhranie
+        setting_aggregate_reblogs: Zoskupovať zdieľania na časových osiach
         setting_always_send_emails: Vždy posielať e-mailové upozornenia
         setting_auto_play_gif: Automaticky prehrávať animácie GIF
         setting_boost_modal: Nastaviť viditeľnosť zdieľania
